@@ -13,7 +13,6 @@ Run lightweight **mock servers** on your machine so you can develop and test cli
 - [Who is this for?](#who-is-this-for)
 - [Quick start](#quick-start)
 - [What you can mock](#what-you-can-mock)
-- [Request inspection](#request-inspection)
 - [Use Cases](#use-cases)
 - [Features](#features)
 - [Download](#download)
@@ -70,12 +69,6 @@ You should get the status, headers, cookies, and body you configured. Optional d
 - JSON, XML, text, or binary bodies
 - Artificial latency
 - Several mock servers on different ports at once
-
----
-
-## Request inspection
-
-When a client hits a running mock, inspect the incoming request in the app so you can confirm method, path, headers, and body before the real API exists.
 
 ---
 
