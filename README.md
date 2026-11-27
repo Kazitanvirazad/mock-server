@@ -2,14 +2,18 @@
 
 **MockServer** is a free, cross-platform desktop application that lets developers create local HTTP mock servers with a graphical interface. It helps test frontend apps, mobile apps, and backend integrations without needing a real API.
 
-Run lightweight **mock servers** on your machine so you can develop and test clients without hitting a real backend. Need a **dummy server** or standalone HTTP endpoint? Mock Server lets you define routes, status codes, headers, cookies, and delays—then start and stop servers from a simple JavaFX GUI.
+Run lightweight **mock servers** on your machine so you can develop and test clients without hitting a real backend. Need a **dummy server** or standalone HTTP endpoint? Mock Server lets you define routes, status codes, headers, cookies, and delays—then start and stop servers from a simple GUI.
 
 ---
 
 ## Table of contents
 
 - [About Mock Server](#about-mock-server)
+- [Why a dedicated mock server](#why-a-dedicated-mock-server)
 - [Who is this for?](#who-is-this-for)
+- [Quick start](#quick-start)
+- [What you can mock](#what-you-can-mock)
+- [Request inspection](#request-inspection)
 - [Use Cases](#use-cases)
 - [Features](#features)
 - [Download](#download)
@@ -27,11 +31,51 @@ The embedded HTTP layer is based on `com.sun.net.httpserver.HttpServer`. For det
 
 ---
 
+## Why a dedicated mock server
+
+Mock Server is a standalone desktop app for running local HTTP mocks. It is not a request client. You do not need a collection of saved API examples or an OpenAPI spec to start. Create a server, set method + path + status + body + port, click Start, and point your app at:
+
+http://localhost:8080/your-endpoint
+
+No cloud host, no account, no CLI.
+
+---
+
 ## Who is this for?
 
 - Developers who want a **local mock server** or **dummy server** for HTTP testing  
 - Teams that need **shareable mock API** configurations (export/import)  
 - Anyone building or testing clients against **custom endpoints**, **status codes**, **headers**, and **cookies** without deploying infrastructure  
+
+---
+
+## Quick start
+
+1. Download the Windows installer from [**Releases**](https://github.com/Kazitanvirazad/mock-server/releases), install and open Mock Server.(macOS release is planned)
+2. Create a collection, then create a server (name + port required).
+3. Click **Start Server**.
+4. Call it from a browser, mobile app, or curl:
+
+curl -i http://localhost:8080/
+
+You should get the status, headers, cookies, and body you configured. Optional delay (ms) simulates a slow backend.
+
+---
+
+## What you can mock
+
+- REST-style HTTP endpoints (GET, POST, and other methods you configure)
+- Custom status codes (200, 404, 500, …)
+- Response headers and cookies
+- JSON, XML, text, or binary bodies
+- Artificial latency
+- Several mock servers on different ports at once
+
+---
+
+## Request inspection
+
+When a client hits a running mock, inspect the incoming request in the app so you can confirm method, path, headers, and body before the real API exists.
 
 ---
 
