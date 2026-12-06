@@ -39,7 +39,7 @@ call "%JAVA_HOME%\bin\jpackage" ^
  --name MockServer ^
  --vendor "Kazi Tanvir Azad" ^
  --verbose ^
- --app-version 1.3 ^
+ --app-version 1.4 ^
  --main-jar MockServer.jar ^
  --main-class com.server.app.Launcher ^
  --icon appicon.ico ^
@@ -53,7 +53,7 @@ call "%JAVA_HOME%\bin\jpackage" ^
  --win-dir-chooser ^
  --win-shortcut-prompt ^
  --win-menu-group 'MockServer' ^
- --runtime-image "%JAVA_HOME%"
+ --runtime-image "%JAVAFX_HOME%"
 
 echo "Packaging script execution complete!"
 
