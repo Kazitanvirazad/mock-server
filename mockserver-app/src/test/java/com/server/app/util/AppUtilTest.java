@@ -178,6 +178,6 @@ class AppUtilTest {
     void loadEnvironmentPropertiesLoadsClasspathValues() {
         Properties properties = AppUtil.loadEnvironmentProperties();
 
-        assertEquals("1.3", properties.getProperty("app.version"));
+        assertEquals("1.4", properties.getProperty("app.version"));
     }
 }
