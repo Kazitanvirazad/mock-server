@@ -103,3 +103,6 @@ package-lock.json
 # Jar and Code signing material
 **/signtools/*.jks
 **/signtools/*.pfx
+
+# python
+__pycache__
