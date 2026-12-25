@@ -64,8 +64,8 @@ def set_mockserver_app_build_env(properties: dict):
         os.environ[key] = value
 
 
-def get_env(key: str) -> str:
-    result = os.environ.get(key, default=None)
+def get_env(variable_name: str) -> str:
+    result = os.environ.get(key=variable_name, default=None)
     if result is None:
-        raise EnvPropertiesException(f"Failed to get '{key}' from environment")
+        raise EnvPropertiesException(f"Failed to get '{variable_name}' from environment")
     return result

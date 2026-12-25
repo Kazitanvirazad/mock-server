@@ -4,8 +4,9 @@ from mockserver_app_builder.excepts.build_exceptions import CLIExecutionExceptio
 
 
 def cleanup_existing_build_dir():
-    for path in ["./mockserver-app/target", "./mockserver-core/target", "./build"]:
-        if Path(path).is_dir():
+    for raw_path in ["./mockserver-app/target", "./mockserver-core/target", "./build"]:
+        path = Path(raw_path)
+        if path.is_dir():
             shutil.rmtree(path)
 
 
@@ -23,17 +24,17 @@ def create_all_build_dir():
     build_path = Path("build")
 
     if not lib_path.is_dir():
-        Path.mkdir(lib_path)
+        lib_path.mkdir(mode=0o777)
     if not installer_path.is_dir():
-        Path.mkdir(installer_path)
+        installer_path.mkdir(mode=0o777)
     if not installer_work_path.is_dir():
-        Path.mkdir(installer_work_path)
+        installer_work_path.mkdir(mode=0o777)
     if not build_path.is_dir():
-        Path.mkdir(build_path)
+        build_path.mkdir(mode=0o777)
 
 
-def copyfile(source: str, destination: str):
+def copy_build_file(source: str, destination: str):
     try:
-        shutil.copyfile(dst=destination, src=source)
+        shutil.copy2(dst=destination, src=source)
     except Exception as error:
         raise BuildCopyException(f"Failed to copy {source}", error)
