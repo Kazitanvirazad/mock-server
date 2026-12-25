@@ -22,5 +22,9 @@ class SystemException(Exception):
     """Failed to execute system operation"""
 
 
+class SignException(Exception):
+    """Failed to sign the application"""
+
+
 class BuildCopyException(Exception):
     """Failed to copy builed related file"""

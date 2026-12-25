@@ -10,7 +10,7 @@ def cleanup_existing_build_dir():
             shutil.rmtree(path)
 
 
-def get_absolute_path(command: str) -> str:
+def get_exec_absolute_path(command: str) -> str:
     path = shutil.which(command)
     if path is None:
         raise CLIExecutionException("maven installation path not found. Install maven to continue.")
