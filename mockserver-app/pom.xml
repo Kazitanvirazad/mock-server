@@ -37,7 +37,7 @@
     </developers>
 
     <properties>
-        <signing.keystore>${env.MOCKSERVER_JARSIGN_KEYSTORE}</signing.keystore>
+        <signing.keystore>${maven.multiModuleProjectDirectory}${env.MOCKSERVER_JARSIGN_KEYSTORE}</signing.keystore>
         <signing.alias>${env.MOCKSERVER_JARSIGN_ALIAS}</signing.alias>
         <signing.storepass>${env.MOCKSERVER_JARSIGN_STOREPASS}</signing.storepass>
     </properties>
